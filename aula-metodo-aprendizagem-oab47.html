@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seu cérebro mentiu para você — Prof. Caqui | OAB 47</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#0f1a2e;color:#e8e0d4;min-height:100vh;}
+a{color:#E8730C;}
+
+.hero{background:linear-gradient(135deg,#1B2A4A 70%,#0f1a2e);padding:2.5rem 2rem 2rem;border-bottom:1px solid #2a3d5e;}
+.hero-tag{display:inline-block;background:#E8730C;color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;padding:4px 12px;border-radius:20px;margin-bottom:1rem;text-transform:uppercase;}
+.hero h1{font-size:28px;font-weight:700;line-height:1.3;color:#fff;margin-bottom:.5rem;}
+.hero h1 span{color:#E8730C;}
+.hero p{font-size:15px;color:rgba(255,255,255,.6);line-height:1.7;max-width:560px;}
+.hero-meta{display:flex;gap:1.25rem;margin-top:1.25rem;flex-wrap:wrap;}
+.hero-meta span{font-size:12px;color:rgba(255,255,255,.45);}
+.hero-meta b{color:#E8730C;}
+.progress-bar{background:rgba(255,255,255,.1);border-radius:4px;height:4px;margin-top:1.5rem;max-width:400px;}
+.progress-fill{background:#E8730C;height:100%;border-radius:4px;width:0%;transition:width .4s;}
+
+.nav{display:flex;gap:8px;padding:1.25rem 2rem;background:#111e35;border-bottom:1px solid #1e2e47;flex-wrap:wrap;}
+.nav-btn{padding:7px 16px;border-radius:20px;border:1px solid #2a3d5e;background:transparent;color:rgba(255,255,255,.5);font-size:13px;cursor:pointer;transition:all .2s;}
+.nav-btn.active{background:#E8730C;border-color:#E8730C;color:#fff;}
+.nav-btn:hover:not(.active){border-color:#E8730C;color:#E8730C;}
+
+.content{max-width:760px;margin:0 auto;padding:2rem;}
+
+.modulo{display:none;}
+.modulo.visible{display:block;}
+
+.card-destaque{border-left:4px solid #E8730C;background:rgba(232,115,12,.08);border-radius:0 10px 10px 0;padding:1rem 1.25rem;margin-bottom:1.75rem;}
+.card-destaque p{font-size:14px;line-height:1.75;color:#d4c9bc;}
+.card-destaque strong{color:#E8730C;}
+
+.section-label{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.75rem;margin-top:1.75rem;}
+
+.mentiras-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:1.5rem;}
+.mentira-btn{padding:10px 6px;background:#111e35;border:1px solid #2a3d5e;border-radius:8px;cursor:pointer;text-align:left;transition:all .2s;}
+.mentira-btn:hover{border-color:#E8730C;}
+.mentira-btn.seen{border-color:#E8730C;background:rgba(232,115,12,.06);}
+.mentira-btn .num{font-size:20px;font-weight:700;color:#E8730C;display:block;line-height:1;}
+.mentira-btn .label{font-size:10px;color:rgba(255,255,255,.4);line-height:1.4;margin-top:4px;display:block;}
+.mentira-btn.seen .label{color:rgba(255,255,255,.65);}
+
+.mentira-detail{background:#111e35;border:1px solid #2a3d5e;border-radius:12px;padding:1.5rem;margin-bottom:1rem;animation:fadeIn .2s;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mentira-detail h3{font-size:17px;font-weight:600;color:#fff;margin-bottom:.5rem;}
+.tag-mentira{display:inline-block;background:rgba(232,115,12,.15);color:#E8730C;font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:.5rem;font-weight:600;}
+.verdade-box{background:rgba(232,115,12,.07);border-radius:8px;padding:.875rem 1rem;margin:.75rem 0;}
+.verdade-box p{font-size:13px;line-height:1.7;color:#d4c9bc;}
+.oab-box{background:rgba(27,42,74,.6);border:1px solid #2a3d5e;border-radius:8px;padding:.875rem 1rem;margin-top:.75rem;}
+.oab-box p{font-size:13px;line-height:1.7;color:#b8c8e0;}
+.oab-box strong{color:#7ba7d4;}
+
+.stages{display:flex;flex-direction:column;gap:10px;margin:1rem 0;}
+.stage{display:flex;align-items:flex-start;gap:12px;padding:1rem;border-radius:10px;border:1px solid #2a3d5e;cursor:pointer;transition:all .2s;background:#111e35;}
+.stage:hover,.stage.active{border-color:#E8730C;background:rgba(232,115,12,.05);}
+.stage .num-circle{width:34px;height:34px;border-radius:50%;background:#1B2A4A;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:rgba(255,255,255,.5);flex-shrink:0;}
+.stage.active .num-circle{background:#E8730C;color:#fff;}
+.stage-info h4{font-size:14px;font-weight:600;color:#d4c9bc;margin-bottom:3px;}
+.stage.active .stage-info h4{color:#fff;}
+.stage-info p{font-size:13px;color:rgba(255,255,255,.45);line-height:1.6;display:none;}
+.stage.active .stage-info p{display:block;color:rgba(255,255,255,.7);}
+.stage-badge{font-size:11px;background:#1B2A4A;color:rgba(255,255,255,.45);padding:3px 10px;border-radius:20px;margin-left:auto;flex-shrink:0;align-self:center;white-space:nowrap;}
+.stage.active .stage-badge{background:rgba(232,115,12,.15);color:#E8730C;}
+
+.exemplos{display:flex;flex-direction:column;gap:8px;margin:1rem 0;}
+.ex-item{border-radius:10px;border:1px solid #2a3d5e;overflow:hidden;}
+.ex-header{padding:.875rem 1rem;cursor:pointer;display:flex;align-items:center;gap:10px;background:#111e35;transition:background .2s;}
+.ex-header:hover,.ex-item.open .ex-header{background:rgba(232,115,12,.07);}
+.ex-header .ic{font-size:18px;color:#E8730C;}
+.ex-header span{font-size:14px;font-weight:500;color:#d4c9bc;flex:1;}
+.ex-header .arr{color:rgba(255,255,255,.3);transition:transform .2s;font-size:14px;}
+.ex-item.open .ex-header .arr{transform:rotate(180deg);}
+.ex-body{display:none;padding:1rem;background:#0f1a2e;font-size:13px;color:rgba(255,255,255,.6);line-height:1.75;}
+.ex-item.open .ex-body{display:block;}
+
+.quiz-placar{display:flex;gap:10px;margin-bottom:1.5rem;}
+.p-item{flex:1;background:#111e35;border:1px solid #2a3d5e;border-radius:10px;padding:.875rem;text-align:center;}
+.p-item .val{font-size:26px;font-weight:700;color:#E8730C;}
+.p-item .lbl{font-size:11px;color:rgba(255,255,255,.35);margin-top:3px;}
+.quiz-q{font-size:15px;font-weight:600;color:#fff;margin-bottom:1rem;line-height:1.6;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{padding:.875rem 1rem;border-radius:8px;border:1px solid #2a3d5e;background:#111e35;color:rgba(255,255,255,.7);font-size:14px;cursor:pointer;text-align:left;transition:all .2s;line-height:1.5;}
+.quiz-opt:hover:not([disabled]){border-color:#E8730C;color:#fff;}
+.quiz-opt.certa{background:rgba(27,90,60,.3);border-color:#2a6e47;color:#5dd49a;}
+.quiz-opt.errada{background:rgba(232,115,12,.1);border-color:#E8730C;color:#E8730C;}
+.quiz-fb{margin-top:.875rem;padding:.875rem 1rem;border-radius:8px;font-size:13px;line-height:1.7;display:none;}
+.quiz-fb.show{display:block;}
+.quiz-fb.ok{background:rgba(27,90,60,.2);border:1px solid #2a6e47;color:#7dd9a8;}
+.quiz-fb.nao{background:rgba(232,115,12,.08);border:1px solid rgba(232,115,12,.3);color:#E8730C;}
+.btn-prox{margin-top:10px;padding:9px 20px;background:#E8730C;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;display:none;}
+.btn-prox.show{display:inline-block;}
+.quiz-card{background:#111e35;border:1px solid #2a3d5e;border-radius:12px;padding:1.5rem;animation:fadeIn .2s;}
+
+.resumo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0;}
+.r-card{background:#111e35;border:1px solid #2a3d5e;border-radius:10px;padding:1rem;}
+.r-card .r-ic{font-size:22px;margin-bottom:.5rem;}
+.r-card h4{font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;}
+.r-card p{font-size:12px;color:rgba(255,255,255,.45);line-height:1.5;}
+.btn-cta{display:block;width:100%;padding:1rem;background:#E8730C;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;margin-top:1.5rem;text-align:center;text-decoration:none;}
+.btn-cta:hover{background:#c85f00;}
+.resultado{background:#111e35;border:1px solid #2a3d5e;border-radius:12px;padding:2rem;text-align:center;animation:fadeIn .2s;}
+.resultado .pct{font-size:48px;font-weight:700;color:#E8730C;}
+.resultado h3{font-size:16px;color:rgba(255,255,255,.6);margin:.25rem 0 1rem;}
+.resultado p{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:1rem;}
+.btn-retry{padding:9px 22px;background:transparent;color:#E8730C;border:1px solid #E8730C;border-radius:8px;font-size:14px;cursor:pointer;margin-top:.5rem;}
+
+@media(max-width:520px){.mentiras-grid{grid-template-columns:repeat(5,1fr);}.resumo-grid{grid-template-columns:1fr;}.content{padding:1.25rem;}.hero{padding:1.75rem 1.25rem 1.5rem;}.nav{padding:1rem 1.25rem;}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="hero-tag">OAB 47 — 1ª Fase</span>
+  <h1>Seu cérebro <span>mentiu</span> para você<br>sobre como estudar</h1>
+  <p>Antes de memorizar qualquer artigo, você precisa entender como o aprendizado de verdade funciona. Essa aula muda o jogo.</p>
+  <div class="hero-meta">
+    <span>⏱ <b>~20 min</b></span>
+    <span>🧠 <b>Neurociência aplicada</b></span>
+    <span>🟠 <b>Prof. Caqui</b></span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="goMod(0)">📋 As 10 mentiras</button>
+  <button class="nav-btn" onclick="goMod(1)">🧩 Desafio desejável</button>
+  <button class="nav-btn" onclick="goMod(2)">✏️ Quiz rápido</button>
+  <button class="nav-btn" onclick="goMod(3)">🎯 Resumo + ação</button>
+</div>
+
+<div class="content">
+
+  <!-- MOD 0 -->
+  <div class="modulo visible" id="mod0">
+    <div class="card-destaque">
+      <p>A cada vez que você estudou <strong>"muito"</strong> e não passou, provavelmente estava usando uma técnica que <strong>parece eficiente mas não é</strong>. A ciência já testou isso. Vamos desmontar mito por mito — clique em cada número abaixo.</p>
+    </div>
+    <p class="section-label">Toque em cada mentira para entender</p>
+    <div class="mentiras-grid" id="mentirasBtns"></div>
+    <div id="mentiraDetail"></div>
+  </div>
+
+  <!-- MOD 1 -->
+  <div class="modulo" id="mod1">
+    <div class="card-destaque">
+      <p><strong>Aprendizagem fácil vai embora fácil.</strong> O que cria memória de longo prazo é justamente o esforço — o momento em que você empaca e seu cérebro precisa acionar mais redes neurais. Isso tem nome: <strong>Desafio Desejável</strong>.</p>
+    </div>
+    <p class="section-label">Os 4 estágios de aprendizagem — clique para expandir</p>
+    <div class="stages" id="ddStages"></div>
+    <p class="section-label" style="margin-top:2rem">Exemplos práticos para a OAB</p>
+    <div class="exemplos" id="ddExemplos"></div>
+  </div>
+
+  <!-- MOD 2 -->
+  <div class="modulo" id="mod2">
+    <div class="quiz-placar">
+      <div class="p-item"><div class="val" id="pAcertos">0</div><div class="lbl">Acertos</div></div>
+      <div class="p-item"><div class="val" id="pErros">0</div><div class="lbl">Erros</div></div>
+      <div class="p-item"><div class="val" id="pTotal">0/7</div><div class="lbl">Questões</div></div>
+    </div>
+    <div id="quizWrap"></div>
+  </div>
+
+  <!-- MOD 3 -->
+  <div class="modulo" id="mod3">
+    <div class="card-destaque">
+      <p>Você chegou até aqui — isso já é um <strong>Desafio Desejável em ação</strong>. Agora é hora de transformar esse conhecimento em rotina para o Exame 47.</p>
+    </div>
+    <p class="section-label">O que levar para a sua preparação</p>
+    <div class="resumo-grid" id="resumoGrid"></div>
+    <div style="margin-top:2rem;background:#111e35;border:1px solid #2a3d5e;border-radius:12px;padding:1.25rem;">
+      <p style="font-size:13px;color:rgba(255,255,255,.5);margin-bottom:.5rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;">🟠 Desafio Prof. Caqui</p>
+      <p style="font-size:14px;color:rgba(255,255,255,.7);line-height:1.7;">Nos próximos <strong style="color:#fff">7 dias</strong>, aplique pelo menos <strong style="color:#fff">2 técnicas desta aula</strong> nos seus estudos para a OAB 47. Anote o que mudou no seu Caderno de Erros e traga para a nossa próxima aula.</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const mentiras=[
+  {num:1,label:"Confie na percepção",titulo:"Confie na sua percepção de aprendizagem",verdade:"Seu cérebro confunde familiaridade com aprendizagem. Ler várias vezes uma lei faz ela parecer conhecida — mas isso não significa que você vai lembrar na hora da prova.",oab:"Na OAB, a sensação de 'já vi isso' é armadilha. Resolva questões do FGV para testar se realmente aprendeu, não só se reconhece o tema."},
+  {num:2,label:"Esquecer é inimigo",titulo:"Esquecer é inimigo da aprendizagem",verdade:"Esquecer parcialmente e depois recuperar a informação com esforço é exatamente o mecanismo que grava o conteúdo na memória de longo prazo.",oab:"Caderno de Erros + revisão espaçada funcionam porque usam esse mecanismo: você esquece um pouco, tenta recuperar, grava mais fundo."},
+  {num:3,label:"Estudo intensivo",titulo:"Estudo intensivo é uma boa prática",verdade:"Maratonar 8h o mesmo artigo faz você se familiarizar, não aprender. O estudo espaçado — um pouco por dia ao longo de vários dias — é muito mais eficiente.",oab:"Com 40+ matérias na OAB, maratonar uma disciplina por uma semana inteira não funciona. Intercale matérias a cada bloco de estudo."},
+  {num:4,label:"Uma coisa por vez",titulo:"Domine uma habilidade de cada vez",verdade:"Intercalar diferentes conteúdos no mesmo estudo produz mais aprendizagem do que repetir um único tema, mesmo que pareça mais confuso durante o estudo.",oab:"Alterne disciplinas numa mesma sessão: 30 min Penal, 30 min Civil, 30 min Trabalho. Parece menos fluido, mas fixa muito mais."},
+  {num:5,label:"Reler é revisar",titulo:"Reler várias vezes é estratégia eficiente",verdade:"Releitura é uma das piores estratégias de estudo. O que funciona é o Efeito Geração: tentar lembrar o conteúdo sem olhar antes de conferir.",oab:"Troque a releitura por flashcards ou questões. Tente responder 'o que é isso?' antes de abrir o material. Seu cérebro vai trabalhar de verdade."},
+  {num:6,label:"Professor facilita tudo",titulo:"O professor deve facilitar ao máximo",verdade:"Quando a aprendizagem é muito fácil, ela vai embora fácil. O papel do professor é instrumentalizar você para aprender sozinho.",oab:"Use as aulas para entender a estrutura, mas depois se desafie a resolver questões sem consultar o resumo. Autonomia é o objetivo."},
+  {num:7,label:"Teoria antes de tudo",titulo:"Estude toda a teoria antes dos exercícios",verdade:"Fazer exercícios antes de finalizar a teoria gera mais aprendizagem — mesmo errando. O erro cria um 'gancho' que faz a teoria ser absorvida melhor depois.",oab:"Resolva questões do FGV antes de terminar um tema. Vai errar mais no início, mas vai absorver a teoria com muito mais profundidade."},
+  {num:8,label:"Estilo de aprendizagem",titulo:"Você aprende melhor com seu 'estilo'",verdade:"A teoria dos estilos de aprendizagem (visual, auditivo, cinestésico) não tem validação científica. O conteúdo determina o formato ideal, não seu suposto perfil.",oab:"Use texto, vídeo, áudio e questões. Varie o formato conforme o conteúdo. Não se limite a 'só entendo vendo vídeo'."},
+  {num:9,label:"Cantinho fixo",titulo:"Sempre no mesmo lugar e horário",verdade:"Alternar ambientes de estudo melhora o desempenho em provas porque a memória fica vinculada ao processo de aprender, não ao lugar.",oab:"Estude em casa, no café, no celular no ônibus. Varie. Sua memória vai ser mais flexível e acessível na hora da prova."},
+  {num:10,label:"Distração = inimigo",titulo:"Toda distração é inimiga da aprendizagem",verdade:"O cérebro alterna entre modo focado (aprender) e modo difuso (consolidar). Momentos de descanso e até distração fazem parte do processo de aprendizagem.",oab:"Não estude por 4h sem parar. Pausas curtas não são fraqueza — são parte da consolidação da memória."}
+];
+
+const stages=[
+  {num:1,titulo:"Incompetência inconsciente",badge:"Não sabe que não sabe",desc:"Você estuda sem saber o quanto ainda falta. A confiança é alta, mas o conhecimento é baixo. Muitos candidatos chegam na prova da OAB neste estágio — e se surpreendem negativamente."},
+  {num:2,titulo:"Incompetência consciente",badge:"⚡ Desafio Desejável",desc:"Você percebe o quanto ainda não sabe. É desconfortável — mas esse incômodo é o motor da aprendizagem. É aqui que a fixação começa a acontecer de verdade. Sentiu angústia ao errar uma questão? Ótimo sinal."},
+  {num:3,titulo:"Competência consciente",badge:"Sabe que sabe",desc:"Você domina o conteúdo mas precisa de esforço consciente para aplicar. Cada questão resolvida exige atenção ativa. A segurança aumenta. Você começa a acertar consistentemente."},
+  {num:4,titulo:"Competência inconsciente",badge:"Automático",desc:"O conteúdo está tão fixado que você aplica sem esforço. Resolve uma questão de Direito do Trabalho em 45 segundos sem pestanejar. Esse é o objetivo para o Exame 47."}
+];
+
+const exemplos=[
+  {ic:"🗺️",titulo:"Mudar o local de estudo",corpo:"Estudar no quarto, no café, na sala ou com ruído de fundo exige mais atenção do seu cérebro para filtrar os estímulos — e esse esforço extra grava mais o conteúdo. Na OAB, você vai fazer a prova num ambiente diferente do seu cantinho. Treinar em ambientes variados prepara sua memória para isso."},
+  {ic:"❓",titulo:"Resolver questões antes da teoria",corpo:"Pegar uma questão do FGV sobre Responsabilidade Civil antes de ter estudado o tema parece errado. Mas os erros criam 'ganchos' no seu cérebro — quando você lê a teoria depois, ela 'encaixa' em algo que seu cérebro já tentou processar. É neurociência pura."},
+  {ic:"🔀",titulo:"Intercalar matérias na mesma sessão",corpo:"30 min de Direito Civil + 30 min de Penal + 30 min de Trabalho numa mesma tarde parece mais difícil do que 90 min só de Civil. E é mesmo. Mas a dificuldade é desejável — ao fim de 2 semanas, quem intercalou retém muito mais do que quem fez blocos longos por disciplina."},
+  {ic:"🙈",titulo:"Efeito Geração: lembrar antes de consultar",corpo:"Antes de abrir o resumo, tente escrever numa folha tudo que você lembra sobre aquele tema — atos administrativos, vícios, anulação, revogação. Isso ativa o Efeito Geração. A recuperação com esforço grava muito mais do que a releitura passiva."}
+];
+
+const quizzes=[
+  {q:"Você estuda um artigo do Código Civil por 3 horas seguidas, relendo várias vezes. Na semana seguinte, não lembra nada. O que aconteceu?",opts:["Você tem péssima memória","Você confundiu familiaridade com aprendizagem","Estudou pouco tempo","O artigo é muito difícil para a 1ª fase"],certa:1,exp:"Releitura cria familiaridade, não aprendizagem. Para fixar de verdade, você precisaria ter tentado recuperar o conteúdo 'de cabeça' e depois resolvido questões."},
+  {q:"Qual é a melhor estratégia de revisão para a OAB?",opts:["Reler o resumo na véspera","Assistir à aula novamente","Tentar lembrar o conteúdo antes de conferir (Efeito Geração)","Sublinhar o material com várias cores"],certa:2,exp:"O Efeito Geração — tentar recuperar antes de olhar — é uma das técnicas com maior validação científica para fixação de longo prazo. É o que fazemos no método CAFÉ."},
+  {q:"Você se sentiu desconfortável ao perceber o quanto ainda não sabe sobre Direito Tributário. Isso é sinal de:",opts:["Que você não tem talento para a matéria","Incompetência consciente — o ponto de partida real da aprendizagem","Que você deve trocar de método","Que o conteúdo é impossível para a 1ª fase"],certa:1,exp:"O desconforto do 2º estágio é o Desafio Desejável em ação. É aqui que o aprendizado de verdade começa. Não fuja desse sentimento!"},
+  {q:"Estudar intercalando Penal, Civil e Trabalho na mesma tarde é:",opts:["Ineficiente porque mistura tudo","Um Desafio Desejável — mais difícil na hora, mais fixado depois","Só indicado para quem já conhece todas as matérias","Técnica para quem tem mais de 6 meses de estudo"],certa:1,exp:"A intercalação tem forte respaldo científico. O desconforto de alternar temas é exatamente o que potencializa a retenção. Pesquisas com beisebolistas comprovaram isso."},
+  {q:"Qual é a relação correta entre esquecer e aprender?",opts:["Esquecer é sempre inimigo da aprendizagem","Não existe relação entre os dois","Esquecer parcialmente e recuperar com esforço faz parte do processo","Quem aprende de verdade não esquece nada"],certa:2,exp:"Esquecer um pouco e depois se esforçar para recuperar é exatamente o mecanismo que consolida a memória de longo prazo. É por isso que o Caderno de Erros funciona."},
+  {q:"Você está estudando Ato Administrativo faz 2 horas e sente que está aprendendo muito. O que você deve fazer?",opts:["Continuar — essa sensação confirma que está funcionando","Desconfiar da percepção e testar com questões do FGV","Aumentar para 4 horas na mesma matéria","Anotar tudo de novo para fixar melhor"],certa:1,exp:"O cérebro confunde familiaridade com aprendizagem. A única forma de testar se você realmente sabe é resolver questões — não medir pela sensação de fluência."},
+  {q:"Qual combinação representa o melhor uso do tempo para o Exame 47?",opts:["8h seguidas por matéria no final de semana","Maratona de revisão na véspera","Estudos curtos diários com intercalação e resolução de questões","Reler os resumos até memorizar tudo"],certa:2,exp:"Estudo espaçado + intercalação + prática com questões é a combinação com maior evidência científica. É exatamente o que o Desafio 50 Acertos propõe."}
+];
+
+const resumo=[
+  {ic:"🔄",titulo:"Estude espaçado",desc:"Todo dia, poucos minutos. Mais eficiente do que maratonas de fim de semana."},
+  {ic:"🔀",titulo:"Intercale matérias",desc:"Alterne disciplinas na mesma sessão. O desconforto é sinal de que está funcionando."},
+  {ic:"❓",titulo:"Questões antes da teoria",desc:"Erre antes de terminar o tema. Cria ganchos para a teoria encaixar melhor."},
+  {ic:"🙈",titulo:"Efeito Geração",desc:"Tente lembrar antes de consultar. Recuperar com esforço grava mais do que reler."},
+  {ic:"🚫",titulo:"Abandone a releitura",desc:"Sublinhar e reler criam familiaridade, não aprendizagem. Troque por questões e flashcards."},
+  {ic:"🗺️",titulo:"Varie o ambiente",desc:"Estude em lugares diferentes. Sua memória vai ser mais flexível na hora da prova."}
+];
+
+let currentMod=0,mentiraVista=new Set(),quizIdx=0,acertos=0,erros=0;
+
+function updateProgress(){
+  document.getElementById('progressFill').style.width=(currentMod/3*100)+'%';
+}
+
+function goMod(n){
+  document.querySelectorAll('.modulo').forEach(m=>m.classList.remove('visible'));
+  document.getElementById('mod'+n).classList.add('visible');
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',i===n));
+  currentMod=n;updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function buildMentiras(){
+  const g=document.getElementById('mentirasBtns');
+  mentiras.forEach((m,i)=>{
+    const b=document.createElement('button');
+    b.className='mentira-btn';b.id='mb'+i;
+    b.innerHTML=`<span class="num">${String(m.num).padStart(2,'0')}</span><span class="label">${m.label}</span>`;
+    b.onclick=()=>showMentira(i);g.appendChild(b);
+  });
+}
+
+function showMentira(i){
+  mentiraVista.add(i);
+  document.getElementById('mb'+i).classList.add('seen');
+  const m=mentiras[i];
+  document.getElementById('mentiraDetail').innerHTML=`<div class="mentira-detail"><span class="tag-mentira">Mentira ${m.num}</span><h3>${m.titulo}</h3><div class="verdade-box"><p><strong style="color:#E8730C">A verdade:</strong> ${m.verdade}</p></div><div class="oab-box"><p><strong>Para a sua prova:</strong> ${m.oab}</p></div></div>`;
+  document.getElementById('mentiraDetail').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+function buildStages(){
+  const c=document.getElementById('ddStages');
+  stages.forEach((s,i)=>{
+    const el=document.createElement('div');
+    el.className='stage'+(i===1?' active':'');
+    el.innerHTML=`<div class="num-circle">${s.num}</div><div class="stage-info"><h4>${s.titulo}</h4><p>${s.desc}</p></div><span class="stage-badge">${s.badge}</span>`;
+    el.onclick=()=>{document.querySelectorAll('.stage').forEach(x=>x.classList.remove('active'));el.classList.add('active');};
+    c.appendChild(el);
+  });
+}
+
+function buildExemplos(){
+  const c=document.getElementById('ddExemplos');
+  exemplos.forEach(e=>{
+    const div=document.createElement('div');
+    div.className='ex-item';
+    div.innerHTML=`<div class="ex-header"><span class="ic">${e.ic}</span><span>${e.titulo}</span><span class="arr">▼</span></div><div class="ex-body">${e.corpo}</div>`;
+    div.querySelector('.ex-header').onclick=()=>div.classList.toggle('open');
+    c.appendChild(div);
+  });
+}
+
+function renderQuestion(){
+  const wrap=document.getElementById('quizWrap');
+  if(quizIdx>=quizzes.length){
+    const pct=Math.round(acertos/quizzes.length*100);
+    let msg=pct>=80?'Excelente! Você absorveu bem o método. Agora é colocar em prática na rotina de estudos para o Exame 47.':pct>=50?'Bom começo! Reveja os conceitos de Desafio Desejável e Efeito Geração — eles são os pilares do método.':'Recomendo rever os módulos 1 e 2 antes de avançar. Entender o porquê de cada técnica faz toda a diferença.';
+    wrap.innerHTML=`<div class="resultado"><div class="pct">${pct}%</div><h3>${acertos} de ${quizzes.length} acertos</h3><p>${msg}</p><button class="btn-retry" onclick="quizIdx=0;acertos=0;erros=0;document.getElementById('pAcertos').textContent=0;document.getElementById('pErros').textContent=0;document.getElementById('pTotal').textContent='0/7';renderQuestion()">Refazer quiz</button></div>`;
+    return;
+  }
+  document.getElementById('pTotal').textContent=quizIdx+'/'+quizzes.length;
+  const q=quizzes[quizIdx];
+  wrap.innerHTML=`<div class="quiz-card"><p class="quiz-q">${quizIdx+1}. ${q.q}</p><div class="quiz-opts">${q.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}">${o}</button>`).join('')}</div><div class="quiz-fb" id="qfb"></div><button class="btn-prox" id="qnext" onclick="quizIdx++;renderQuestion()">Próxima →</button></div>`;
+  wrap.querySelectorAll('.quiz-opt').forEach(btn=>{
+    btn.onclick=()=>{
+      const ch=parseInt(btn.dataset.i);
+      wrap.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+      const fb=document.getElementById('qfb');
+      if(ch===q.certa){btn.classList.add('certa');acertos++;document.getElementById('pAcertos').textContent=acertos;fb.className='quiz-fb show ok';fb.textContent='✓ Correto! '+q.exp;}
+      else{btn.classList.add('errada');wrap.querySelectorAll('.quiz-opt')[q.certa].classList.add('certa');erros++;document.getElementById('pErros').textContent=erros;fb.className='quiz-fb show nao';fb.textContent='✗ '+q.exp;}
+      document.getElementById('qnext').className='btn-prox show';
+    };
+  });
+}
+
+function buildResumo(){
+  const g=document.getElementById('resumoGrid');
+  resumo.forEach(r=>{
+    const div=document.createElement('div');div.className='r-card';
+    div.innerHTML=`<div class="r-ic">${r.ic}</div><h4>${r.titulo}</h4><p>${r.desc}</p>`;
+    g.appendChild(div);
+  });
+}
+
+buildMentiras();buildStages();buildExemplos();renderQuestion();buildResumo();updateProgress();
+</script>
+</body>
+</html>
